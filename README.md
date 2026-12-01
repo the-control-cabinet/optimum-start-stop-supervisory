@@ -1,5 +1,4 @@
-# Multi-Zone Supervisory Optimum Start/Stop over Evohome and RAMSES-II (Design Stage)
-
+# Multi-Zone Supervisory Optimum Start/Stop over Evohome and RAMSES-II
 **A classic BMS supervisory function built on a home heating system: for each of ~18 zones, learn how fast the room heats and cools, then start heating just early enough to reach setpoint at the occupied time (optimum start) and set back just early enough to coast to the end of occupancy (optimum stop). Home Assistant / Node-RED is the supervisor; the two Honeywell Evohome systems execute, commanded locally over RAMSES-II radio. Results are measured against an on/off baseline before the OpenTherm stage builds on it.**
 
 [![YouTube](https://img.shields.io/badge/YouTube-The%20Control%20Cabinet-red?logo=youtube)](https://www.youtube.com/channel/UC5Cupmz7vlfcodpCX7k8iuQ)
