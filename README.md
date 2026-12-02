@@ -19,6 +19,17 @@
 
 ---
 
+## What the data already shows (Nov 2026)
+
+Before building anything, the plant monitoring and RAMSES-II data answered some of the design questions:
+
+| Finding | Evidence | Effect on this design |
+|---|---|---|
+| Evohome's **advanced load scaling held the underfloor relay at ~49 % duty** while zones asked ~78 %; switched off, the relay ran 195 min instead of 96 and the rooms finished warmer | [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md#addendum-17-18-nov-2026-als-off-and-the-hcc80r-bindings) | Leave load scaling off; learned heat-up rates must come from data taken with it off |
+| The **Dining** room plateaus ~0.5 °C short on weekday mornings while the underfloor relay runs 4-5 min in 20 | [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md#addendum-23-26-nov-2026-the-dining-morning-plateau-the-play-room-and-48-second-ufh-pulses) | A start-time model alone won't fix it: the supervisor also needs to decide the underfloor relay's duty |
+| The zone-to-relay curve is Evohome's own, steep, and follows the highest zone | [Evohome B8 §8](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B8-ufh-demand-decoding.md) | Read zone demands directly as the model's input |
+| Per-zone heat demand is available from long-term statistics (12-29 Nov: Dining and Family lead downstairs) | [Evohome B12](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B12-hub-settings-and-change-log.md#zone-heat-demand-12-29-nov-2026-from-long-term-statistics) | Training data for heat-up and cool-down rates already exists |
+
 ## Where it sits: the control hierarchy
 
 | Layer | Decides | Delivered by |
