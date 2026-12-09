@@ -12,6 +12,8 @@
 > - **Evohome keeps** room control, its HR92s and the UFH. Its own optimisation is switched off so the two don't fight.
 > - **Measured** against the plant-monitoring baseline: arrival accuracy (minutes early/late), heating hours, gas per degree-day.
 > - **Then the OpenTherm stage builds on it:** a flow-temperature **boost** during preheat shortens heat-up, and the rates are re-learned.
+>
+> **Where it stands (9 Dec 2026):** design stage: per-zone learned rates and shadow-mode commissioning designed; December data added group underfloor starts (no single-zone mornings), a ~1 h dead time for screed zones and neighbour coupling.
 
 **Delivery sequence:** A plant-monitoring baseline → B supervisory layer → **C optimum start/stop (this repo)** → E OpenTherm on the boiler (D, the PID rig exercise, runs in parallel). See the [portfolio hub](https://github.com/the-control-cabinet).
 
@@ -19,7 +21,7 @@
 
 ---
 
-## What the data already shows (Nov 2026)
+## What the data already shows (Nov-Dec 2026)
 
 Before building anything, the plant monitoring and RAMSES-II data answered some of the design questions:
 
@@ -29,6 +31,9 @@ Before building anything, the plant monitoring and RAMSES-II data answered some 
 | The **Dining** room plateaus ~0.5 °C short on weekday mornings while the underfloor relay runs 4-5 min in 20 | [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md#addendum-23-26-nov-2026-the-dining-morning-plateau-the-play-room-and-48-second-ufh-pulses) | A start-time model alone won't fix it: the supervisor also needs to decide the underfloor relay's duty |
 | The zone-to-relay curve is Evohome's own, steep, and follows the highest zone | [Evohome B8 §8](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B8-ufh-demand-decoding.md) | Read zone demands directly as the model's input |
 | Per-zone heat demand is available from long-term statistics (12-29 Nov: Dining and Family lead downstairs) | [Evohome B12](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B12-hub-settings-and-change-log.md#zone-heat-demand-12-29-nov-2026-from-long-term-statistics) | Training data for heat-up and cool-down rates already exists |
+| **Evohome's optimum start brings Dining on alone at ~04:35 every morning**, 54-153 min before any other underfloor zone; the manifold overshoots (>60 °C) only on single-zone flow (12 % of one-zone pumping time, 0 % with two or more) | [Plant doc 10](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/10-understairs-ufh-and-circuits.md), [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md) | **Group underfloor starts:** never start one UFH zone alone (start a partner zone with it, or bring the slowest zones forward together) until a manifold bypass is fitted |
+| **The Hall's heat-up rate measured on a one-zone day:** +0.44 K per hour of real heating after a ~1 h lag; it then held 21.2 °C for over an hour with no heat (screed storage), and held ~19.5 °C all the next day on gains from neighbouring rooms | [Plant doc 10](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/10-understairs-ufh-and-circuits.md), [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md) | Model a dead time (~1 h) plus a rate for screed zones; model coupling to neighbouring rooms; stop early (optimum stop) on screed zones |
+| **The hub under-delivers near setpoint:** Hall at ~70 % demand got ~15 % heating time and stalled 0.8 K short for 4 h | [Evohome B9](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B9-ufh-and-radiator-behaviour.md) | Arrival accuracy must be judged on delivered heat, not on Evohome's demand; the supervisor may need to raise the target to get the delivery |
 
 ## Where it sits: the control hierarchy
 
